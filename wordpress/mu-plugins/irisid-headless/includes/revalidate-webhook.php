@@ -109,8 +109,12 @@ function irisid_revalidate_paths_for_post(WP_Post $post): array
             }
             $paths[] = '/resources/';
             $paths[] = '/resources/newsroom/';
-            // Product pages embed matching data sheets – purge those URLs too.
+            // Product footers embed matching data sheets. Always include related
+            // products when set, and always include the data-sheets board so Next
+            // can expand to every product detail page (title/slug matches often
+            // lack related_products and would otherwise keep stale PDF links).
             if ($isDataSheet) {
+                $paths[] = '/resources/data-sheets/';
                 foreach (irisid_revalidate_related_product_paths($post->ID) as $productPath) {
                     $paths[] = $productPath;
                 }
